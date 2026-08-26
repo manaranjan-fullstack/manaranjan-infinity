@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scope ATM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #081048;
+            margin: 0;
+        }
+        .atm-card {
+            background-image: url('./content/cardbg.jpg'); 
+    
+            background-size: cover; 
+    
+            background-position: center; 
+    
+            background-repeat: no-repeat; 
+    
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+    
+            padding: 90px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(18, 6, 6, 0.1);
+            text-align: center;
+            width: 300px;
+        }
+        h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 34px;
+        }
+        #display {
+            background: #222;
+            color: #0f0;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-family: monospace;
+            font-size: 16px;
+            min-height: 20px;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="atm-card">
+        <h2>Mini ATM</h2>
+        <div id="display">Welcome!</div>
+        
+        <input type="number" id="amountInput" placeholder="Enter amount..." min="0">
+        
+        <button onclick="handleCheckBalance()">Check Balance</button>
+        <button onclick="handleAddBalance()">Deposit</button>
+        <button onclick="handleWithdraw()">Withdraw</button>
+    </div>
+</body>
+<script src="logic.js"></script>
+</html>
