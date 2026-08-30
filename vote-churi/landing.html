@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoteSphere — WB State Election 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./landing-css.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     LANDING
+══════════════════════════════════ -->
+<div id="landing" class="page active">
+  <div class="tricolor"></div>
+  <div class="landing-inner">
+    <div class="landing-emblem">🏛️</div>
+    <div class="landing-title">VoteSphere</div>
+    <div class="landing-subtitle">Empowering Democracy · One Vote at a Time</div>
+    <p class="landing-about">Experience the next generation of secure and transparent digital voting. VoteSphere brings simplicity, integrity, and trust to every election — powered by the West Bengal State Election Commission, 2026.</p>
+    <div class="landing-btns">
+      <button class="btn-land btn-land-primary" onclick="showPage('login-page')">Login to Vote</button>
+      <button class="btn-land btn-land-outline" onclick="showPage('register-page')">Register Now</button>
+      <button class="btn-land btn-land-results" onclick="showPage('results-page')">📊 Live Results</button>
+    </div>
+    <div class="landing-badges">
+      <span class="badge">Votes Encrypted &amp; Verified</span>
+      <span class="badge">One Voter · One Vote</span>
+      <span class="badge">EVM Compliant 2026</span>
+    </div>
+  </div>
+  <div class="landing-footer">© 2026 West Bengal State Election Commission &nbsp;·&nbsp; VoteSphere Online EVM 2026</div>
+</div>
+
+<!-- ══════════════════════════════
+     LOGIN
+══════════════════════════════════ -->
+<div id="login-page" class="page">
+  <div class="tricolor"></div>
+  <div class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="header-emblem">🏛️</div>
+        <div class="header-text"><h1>VoteSphere</h1><p>WEST BENGAL STATE ELECTION COMMISSION · 2026</p></div>
+      </div>
+      <button class="nav-back" onclick="showPage('landing')">← Back to Home</button>
+    </div>
+    <div class="header-strip">SECURE VOTER LOGIN PORTAL — WB ELECTION 2026</div>
+  </div>
+  <div class="auth-body">
+    <div class="auth-card">
+      <div class="auth-card-header"><h2>Voter Login</h2><p>AUTHENTICATE TO ACCESS YOUR BALLOT</p></div>
+      <div class="auth-card-body">
+        <div id="login-alert" class="alert"></div>
+        <div class="form-group"><label>Voter ID / Username</label><input type="text" id="login-username" placeholder="Enter your username"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="login-password" placeholder="Enter your password"></div>
+        <button class="btn-auth" onclick="handleLogin()">Login &amp; Proceed to Vote</button>
+        <div class="auth-link">No account? <a onclick="showPage('register-page')">Register here</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">© 2026 West Bengal State Election Commission · VoteSphere</div>
+</div>
+
+<!-- ══════════════════════════════
+     REGISTER
+══════════════════════════════════ -->
+<div id="register-page" class="page">
+  <div class="tricolor"></div>
+  <div class="site-header" style="background:#0e2a1a;">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="header-emblem">🏛️</div>
+        <div class="header-text"><h1>VoteSphere</h1><p>WEST BENGAL STATE ELECTION COMMISSION · 2026</p></div>
+      </div>
+      <button class="nav-back" onclick="showPage('landing')">← Back to Home</button>
+    </div>
+    <div class="header-strip" style="background:#2ecc71;color:#0e2a1a;">VOTER REGISTRATION PORTAL — WB ELECTION 2026</div>
+  </div>
+  <div class="auth-body">
+    <div class="auth-card">
+      <div class="auth-card-header" style="background:#0e2a1a;"><h2>New Registration</h2><p>CREATE YOUR SECURE VOTER ACCOUNT</p></div>
+      <div class="auth-card-body">
+        <div id="reg-alert" class="alert"></div>
+        <div class="form-group"><label>Username</label><input type="text" id="reg-username" placeholder="Choose a username"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="reg-email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="reg-password" placeholder="Min. 6 characters"></div>
+        <div class="form-group"><label>Confirm Password</label><input type="password" id="reg-confirm" placeholder="Re-enter your password"></div>
+        <button class="btn-auth" style="background:#1a6e3c;" onclick="handleRegister()">Create Account</button>
+        <div class="auth-link">Already registered? <a onclick="showPage('login-page')">Login here</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">© 2026 West Bengal State Election Commission · VoteSphere</div>
+</div>
+
+<!-- ══════════════════════════════
+     VOTE
+══════════════════════════════════ -->
+<div id="vote-page" class="page">
+  <div class="tricolor"></div>
+  <div class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="header-emblem">🏛️</div>
+        <div class="header-text"><h1>VoteSphere — Online EVM</h1><p>WEST BENGAL STATE ELECTION COMMISSION · 2026</p></div>
+      </div>
+      <button class="nav-back" onclick="confirmLogout()">⏻ Logout</button>
+    </div>
+    <div class="header-strip">OFFICIAL ONLINE ELECTRONIC VOTING MACHINE — WB ASSEMBLY ELECTION 2026 </div>
+  </div>
+  <main class="vote-main">
+    <div class="info-row">
+      <div class="info-block"><div class="lbl">Logged in as</div><div class="val" id="voter-name-display">—</div></div>
+      <div class="info-block"><div class="lbl">Constituency</div><div class="val"></div></div>
+      <div class="info-block"><div class="lbl">Election</div><div class="val">WB Assembly 2026</div></div>
+      <div class="info-block"><div class="lbl">Status</div><div class="val" id="vote-status-display" style="color:var(--green);">Eligible to Vote</div></div>
+    </div>
+    <div id="voted-banner" class="voted-banner" style="display:none;">
+      ✅ &nbsp;You have already cast your vote. Each voter is allowed only <strong>one vote</strong> per election.
+    </div>
+    <div class="sec-title">Select Your Candidate</div>
+    <div class="cand-list">
+      <div class="cand-row" data-name="TMC"         data-party="All India Trinamool Congress"      data-symbol="🌸" data-symclass="s-tmc">
+        <div class="sn-cell">01</div><div class="sym-cell"><div class="sym s-tmc">🌸</div></div>
+        <div class="cand-info"><div class="cand-name">Trinamool Congress</div><span class="p-tag p-tmc">TMC</span><div class="cand-party">All India Trinamool Congress</div></div>
+        <div class="radio-cell"><div class="evm-radio"><div class="radio-dot"></div></div></div>
+      </div>
+      <div class="cand-row" data-name="BJP"         data-party="Bharatiya Janata Party"            data-symbol="🪷" data-symclass="s-bjp">
+        <div class="sn-cell">02</div><div class="sym-cell"><div class="sym s-bjp">🪷</div></div>
+        <div class="cand-info"><div class="cand-name">Bharatiya Janata Party</div><span class="p-tag p-bjp">BJP</span><div class="cand-party">Bharatiya Janata Party</div></div>
+        <div class="radio-cell"><div class="evm-radio"><div class="radio-dot"></div></div></div>
+      </div>
+      <div class="cand-row" data-name="CPI(M)"      data-party="Communist Party of India (Marxist)" data-symbol="⭐" data-symclass="s-cpim">
+        <div class="sn-cell">03</div><div class="sym-cell"><div class="sym s-cpim">⭐</div></div>
+        <div class="cand-info"><div class="cand-name">CPI (Marxist)</div><span class="p-tag p-cpim">CPI(M)</span><div class="cand-party">Communist Party of India (Marxist)</div></div>
+        <div class="radio-cell"><div class="evm-radio"><div class="radio-dot"></div></div></div>
+      </div>
+      <div class="cand-row" data-name="INC"         data-party="Indian National Congress"          data-symbol="✋" data-symclass="s-inc">
+        <div class="sn-cell">04</div><div class="sym-cell"><div class="sym s-inc">✋</div></div>
+        <div class="cand-info"><div class="cand-name">Indian National Congress</div><span class="p-tag p-inc">INC</span><div class="cand-party">Indian National Congress</div></div>
+        <div class="radio-cell"><div class="evm-radio"><div class="radio-dot"></div></div></div>
+      </div>
+      <div class="cand-row" data-name="Independent" data-party="Independent Candidate"             data-symbol="🕯️" data-symclass="s-ind">
+        <div class="sn-cell">05</div><div class="sym-cell"><div class="sym s-ind">🕯️</div></div>
+        <div class="cand-info"><div class="cand-name">Independent</div><span class="p-tag p-ind">IND</span><div class="cand-party">Independent Candidate</div></div>
+        <div class="radio-cell"><div class="evm-radio"><div class="radio-dot"></div></div></div>
+      </div>
+      <div class="cand-row" data-name="NOTA"        data-party="None of the Above"                data-symbol="🚫" data-symclass="s-nota">
+        <div class="sn-cell" style="font-size:.6rem;">NOTA</div><div class="sym-cell"><div class="sym s-nota">🚫</div></div>
+        <div class="cand-info"><div class="cand-name">None of the Above</div><span class="p-tag p-nota">NOTA</span><div class="cand-party">None of the Above (NOTA)</div></div>
+        <div class="radio-cell"><div class="evm-radio"><div class="radio-dot"></div></div></div>
+      </div>
+    </div>
+    <div class="vote-panel">
+      <div class="vote-panel-title">Your Current Selection</div>
+      <div class="sel-display" id="selDisplay">
+        <span style="color:#aaa;font-style:italic;font-size:.88rem;">— No candidate selected —</span>
+      </div>
+      <button class="cast-btn" id="castBtn" disabled onclick="openConfirm()">🗳️ &nbsp;Cast Your Vote</button>
+    </div>
+    <div class="instructions">
+      <strong>Instructions:</strong> &nbsp;Tap a candidate to select. Review carefully before casting.
+      <strong>Each voter may cast only one vote — this cannot be undone.</strong> Keep your vote token as proof.
+    </div>
+  </main>
+  <div class="page-footer">© 2026 West Bengal State Election Commission · VoteSphere Online EVM · All votes encrypted &amp; verified</div>
+</div>
+
+<!-- ══════════════════════════════
+     RESULTS
+══════════════════════════════════ -->
+<div id="results-page" class="page">
+  <div class="tricolor"></div>
+  <div class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="header-emblem">🏛️</div>
+        <div class="header-text"><h1>VoteSphere — Live Results</h1><p>WEST BENGAL STATE ELECTION COMMISSION · 2026</p></div>
+      </div>
+      <button class="nav-back" onclick="showPage('landing')">← Back to Home</button>
+    </div>
+    <div class="header-strip">LIVE ELECTION RESULTS — WB ASSEMBLY 2026 </div>
+  </div>
+  <main class="results-main">
+    <div class="results-header-card">
+      <div>
+        <h2>📊 Live Vote Tally</h2>
+        <p>DURGAPUR CONSTITUENCY · AUTO-UPDATES EACH VISIT</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+        <div class="total-votes-badge">Total Votes: <span id="res-total">0</span></div>
+      </div>
+    </div>
+    <div id="no-votes-msg" class="no-votes">No votes have been cast yet. Be the first to vote!</div>
+    <div id="results-content" style="display:none;">
+      <div class="results-grid">
+        <div class="chart-card">
+          <div class="chart-card-title">Vote Share — Pie Chart</div>
+          <div class="pie-wrap">
+            <canvas id="pieCanvas" width="200" height="200"></canvas>
+            <div class="pie-center">
+              <div class="pie-center-num" id="pie-total-num">0</div>
+              <div class="pie-center-lbl">VOTES</div>
+            </div>
+          </div>
+          <div class="legend" id="pie-legend"></div>
+        </div>
+        <div class="bar-card">
+          <div class="chart-card-title">Results Breakdown</div>
+          <div id="bar-results"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="page-footer">© 2026 West Bengal State Election Commission · VoteSphere Online EVM</div>
+</div>
+
+<!-- MODALS -->
+<div class="overlay" id="confirmOverlay">
+  <div class="modal">
+    <h3>⚠️ Confirm Your Vote</h3>
+    <p>You are about to cast your vote for:</p>
+    <div style="text-align:center;padding:14px;background:var(--cream);border-radius:6px;margin:12px 0;">
+      <div class="modal-cand-name" id="cfmName"></div>
+      <div class="modal-party" id="cfmParty"></div>
+    </div>
+    <p class="warning-text">⚠ Permanent &amp; irreversible — you cannot vote again.</p>
+    <div class="m-btns">
+      <button class="btn-back-m" onclick="closeConfirm()">← Go Back</button>
+      <button class="btn-confirm-m" onclick="castVote()">✓ Confirm Vote</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="successOverlay">
+  <div class="modal">
+    <div class="success-icon">✅</div>
+    <div class="success-title">Vote Cast Successfully!</div>
+    <div class="receipt-box">
+      <div class="receipt-row"><span class="receipt-key">Candidate</span><span class="receipt-val" id="recCand"></span></div>
+      <div class="receipt-row"><span class="receipt-key">Party</span><span class="receipt-val" id="recParty"></span></div>
+      <div class="receipt-row"><span class="receipt-key">Voter</span><span class="receipt-val" id="recVoter"></span></div>
+      <div class="receipt-row"><span class="receipt-key">Date &amp; Time</span><span class="receipt-val" id="recTime"></span></div>
+      <div class="receipt-row"><span class="receipt-key">Vote Token</span><span class="receipt-val token-val" id="recToken"></span></div>
+    </div>
+    <div class="success-btns">
+      <button class="btn-see-results" onclick="goToResults()">📊 See Live Results</button>
+      <button class="btn-home" onclick="handleLogout()">↩ Back to Home</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="./script.js"></script>
+</body>
+</html>
